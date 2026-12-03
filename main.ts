@@ -32,6 +32,9 @@ function checkLine(text: string): void {
   if (/[\r\n]/.test(text)) {
     throw new Error("entry gate failed: entry must be one line");
   }
+  if (/[\u0000-\u001f\u007f]/.test(text)) {
+    throw new Error("entry gate failed: entry contains control characters");
+  }
 }
 
 function outputFile(): string {
